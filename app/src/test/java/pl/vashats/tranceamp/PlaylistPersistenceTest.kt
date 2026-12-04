@@ -84,6 +84,84 @@ class PlaylistPersistenceTest {
         assertNull(lib3.lastTrack)
     }
 
+    // ---- v1.1: reorder, remove/restore built-ins ----
+
+    private fun libWithGenerated(dir: File): Library {
+        val lib = newLibrary(dir)
+        for (id in listOf("g1", "g2")) { File(dir, "tracks/$id.mp3").writeBytes(ByteArray(4)); lib.add(gen(id, id.uppercase())) }
+        return lib
+    }
+
+    @Test fun reorderIncludingBuiltinsPersistsAcrossRestarts() {
+        val dir = tmp.newFolder()
+        val lib = libWithGenerated(dir)
+        assertEquals(listOf("b1", "b2", "g1", "g2"), lib.tracks.value.map { it.id })
+        assertTrue(lib.move(3, 0))          // g2 to top
+        assertTrue(lib.move(1, 3))          // b1 to bottom
+        assertEquals(listOf("g2", "b2", "g1", "b1"), lib.tracks.value.map { it.id })
+        assertFalse(lib.move(0, 9)); assertFalse(lib.move(2, 2))
+        assertEquals(listOf("g2", "b2", "g1", "b1"), newLibrary(dir).tracks.value.map { it.id })
+
+        lib.reorder(listOf("b1", "g1", "unknown", "b1")) // partial list: rest keeps relative order
+        assertEquals(listOf("b1", "g1", "g2", "b2"), newLibrary(dir).tracks.value.map { it.id })
+    }
+
+    @Test fun newGeneratedTrackGoesToEndOfCustomOrder() {
+        val dir = tmp.newFolder()
+        val lib = libWithGenerated(dir)
+        lib.move(0, 3)
+        File(dir, "tracks/g3.mp3").writeBytes(ByteArray(4)); lib.add(gen("g3", "New"))
+        assertEquals(listOf("b2", "g1", "g2", "b1", "g3"), newLibrary(dir).tracks.value.map { it.id })
+    }
+
+    @Test fun removeBuiltinOnlyHidesItAndRestoreBringsItBackWithoutDuplicates() {
+        val dir = tmp.newFolder()
+        val lib = libWithGenerated(dir)
+        lib.setLastTrack("b1")
+        assertTrue(lib.removeBundled("b1"))
+        assertFalse(lib.removeBundled("b1"))   // already hidden
+        assertFalse(lib.removeBundled("g1"))   // generated tracks use delete()
+        assertTrue(File(dir, "tracks/g1.mp3").exists())
+        assertEquals(listOf("b2", "g1", "g2"), lib.tracks.value.map { it.id })
+        assertEquals(1, lib.hiddenBundledCount)
+        assertNull(lib.lastTrack)
+
+        val lib2 = newLibrary(dir) // restart keeps it hidden
+        assertEquals(listOf("b2", "g1", "g2"), lib2.tracks.value.map { it.id })
+        assertTrue(lib2.removeBundled("b2"))
+        assertEquals(listOf("g1", "g2"), lib2.tracks.value.map { it.id })
+
+        assertEquals(2, lib2.restoreBundled())   // appended at the end, original bundled order
+        assertEquals(listOf("g1", "g2", "b1", "b2"), lib2.tracks.value.map { it.id })
+        assertEquals(0, lib2.restoreBundled())   // second restore: nothing, no duplicates
+        assertEquals(0, lib2.hiddenBundledCount)
+        val ids = newLibrary(dir).tracks.value.map { it.id }
+        assertEquals(listOf("g1", "g2", "b1", "b2"), ids)
+        assertEquals(ids.size, ids.toSet().size)
+    }
+
+    @Test fun v10StateFileLoadsUnchanged() {
+        val dir = tmp.newFolder()
+        File(dir, "tracks").mkdirs(); File(dir, "tracks/g1.mp3").writeBytes(ByteArray(4))
+        // exactly what TranceAmp 1.0 wrote (no hiddenBundled key)
+        File(dir, "playlist.json").writeText("""{"version":1,"lastTrackId":"g1","order":["b1","b2","g1"],
+            "tracks":[{"id":"g1","title":"Old One","location":"g1.mp3","durationMs":150000,"prompt":"p","seed":7,"bpm":138,"style":"PSY","model":"m","createdAt":1}]}""")
+        val lib = newLibrary(dir)
+        assertEquals(listOf("b1", "b2", "g1"), lib.tracks.value.map { it.id })
+        assertEquals("g1", lib.lastTrack)
+        assertEquals(0, lib.hiddenBundledCount)
+        lib.move(2, 0)
+        val again = PlaylistCodec.decode(File(dir, "playlist.json").readText())
+        assertEquals(listOf("g1", "b1", "b2"), again.order)
+        assertTrue(again.hiddenBundled.isEmpty())
+    }
+
+    @Test fun codecRoundTripsHiddenBundledAndIgnoresUnknownHiddenIds() {
+        val st = PlaylistCodec.State(emptyList(), listOf("b2"), null, setOf("b1", "removed-in-future"))
+        assertEquals(st, PlaylistCodec.decode(PlaylistCodec.encode(st)))
+        assertEquals(listOf("b2"), PlaylistCodec.merge(bundled, st).map { it.id })
+    }
+
     @Test fun bundledTracksCannotBeRenamedOrDeleted() {
         val lib = newLibrary(tmp.newFolder())
         assertFalse(lib.rename("b1", "Hacked"))

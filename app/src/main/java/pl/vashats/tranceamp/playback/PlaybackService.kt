@@ -15,7 +15,6 @@ import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.DefaultAudioSink
-import androidx.media3.exoplayer.audio.TeeAudioProcessor
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
 import pl.vashats.tranceamp.TranceApp
@@ -31,7 +30,7 @@ class PlaybackService : MediaSessionService() {
         val renderers = object : DefaultRenderersFactory(this) {
             override fun buildAudioSink(context: Context, enableFloatOutput: Boolean, enableAudioTrackPlaybackParams: Boolean): AudioSink =
                 DefaultAudioSink.Builder(context)
-                    .setAudioProcessors(arrayOf(TeeAudioProcessor(Spectrum.sink)))
+                    .setAudioProcessors(arrayOf(Spectrum.Processor()))
                     .setEnableFloatOutput(false)
                     .build()
         }
@@ -51,6 +50,8 @@ class PlaybackService : MediaSessionService() {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         val library = (application as TranceApp).library
+        Spectrum.positionMs = { player.currentPosition }
+        Spectrum.isPlaying = { player.isPlaying }
         session = MediaSession.Builder(this, player)
             .setSessionActivity(open)
             .setCallback(object : MediaSession.Callback {
@@ -80,6 +81,8 @@ class PlaybackService : MediaSessionService() {
     }
 
     override fun onDestroy() {
+        Spectrum.positionMs = null
+        Spectrum.isPlaying = null
         session?.run { player.release(); release() }
         session = null
         super.onDestroy()

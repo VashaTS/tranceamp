@@ -18,6 +18,11 @@ class Library(
     val tracks: StateFlow<List<Track>> = _tracks
 
     private var lastTrackId: String? = PlaylistCodec.decode(readState()).lastTrackId
+    private val hiddenBundled: MutableSet<String> =
+        PlaylistCodec.decode(readState()).hiddenBundled.filter { id -> bundled.any { it.id == id } }.toMutableSet()
+
+    /** Number of built-in tracks currently removed from the list. */
+    val hiddenBundledCount: Int get() = synchronized(this) { hiddenBundled.size }
 
     val lastTrack: String? get() = lastTrackId
 
@@ -36,6 +41,7 @@ class Library(
             generated = list.filter { !it.bundled },
             order = list.map { it.id },
             lastTrackId = lastTrackId,
+            hiddenBundled = hiddenBundled.toSet(),
         )
         stateFile.parentFile?.mkdirs()
         val tmp = File(stateFile.path + ".tmp")
@@ -61,6 +67,52 @@ class Library(
         return true
     }
 
+    /** Moves a track to a new position in the list (drag & drop). */
+    @Synchronized
+    fun move(from: Int, to: Int): Boolean {
+        val cur = _tracks.value
+        if (from !in cur.indices || to !in cur.indices || from == to) return false
+        val list = cur.toMutableList()
+        list.add(to, list.removeAt(from))
+        persist(list); _tracks.value = list
+        return true
+    }
+
+    /** Applies a complete order (by id); unknown ids are ignored and missing tracks keep their relative order at the end. */
+    @Synchronized
+    fun reorder(ids: List<String>) {
+        val byId = _tracks.value.associateBy { it.id }
+        val list = ids.mapNotNull { byId[it] }.distinct().toMutableList()
+        _tracks.value.forEach { if (it !in list) list.add(it) }
+        if (list == _tracks.value) return
+        persist(list); _tracks.value = list
+    }
+
+    /** Hides a built-in track from the playlist. Its audio stays in the APK and can be restored. */
+    @Synchronized
+    fun removeBundled(id: String): Boolean {
+        val t = _tracks.value.firstOrNull { it.id == id } ?: return false
+        if (!t.bundled) return false
+        hiddenBundled.add(id)
+        val list = _tracks.value.filter { it.id != id }
+        if (lastTrackId == id) lastTrackId = null
+        persist(list); _tracks.value = list
+        return true
+    }
+
+    /** Puts every removed built-in track back, appended at the end in their original order. Returns how many. */
+    @Synchronized
+    fun restoreBundled(): Int {
+        val present = _tracks.value.map { it.id }.toSet()
+        val back = bundled.filter { it.id in hiddenBundled && it.id !in present }
+        hiddenBundled.clear()
+        if (back.isEmpty()) { persist(_tracks.value); return 0 }
+        val list = _tracks.value + back
+        persist(list); _tracks.value = list
+        return back.size
+    }
+
+    /** Deletes a generated track and its audio file. Built-in tracks are never deleted (see [removeBundled]). */
     @Synchronized
     fun delete(id: String): Boolean {
         val t = _tracks.value.firstOrNull { it.id == id } ?: return false

@@ -27,7 +27,6 @@ class LcdTextView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet? =
     private var lastFrame = 0L
 
     init {
-        setLayerType(LAYER_TYPE_SOFTWARE, null)
         val a = ctx.obtainStyledAttributes(attrs, intArrayOf(android.R.attr.textSize))
         val ts = a.getDimension(0, paint.textSize); a.recycle()
         paint.textSize = ts
@@ -52,6 +51,7 @@ class LcdTextView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet? =
         c.save()
         c.clipRect(paddingLeft, 0, width - paddingRight, height)
         if (!scroll || tw <= avail) {
+            lastFrame = 0L
             c.drawText(text, paddingLeft.toFloat(), baseline, paint)
         } else {
             val now = System.nanoTime()

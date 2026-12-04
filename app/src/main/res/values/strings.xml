@@ -64,14 +64,30 @@
     <string name="cancel">Cancel</string>
     <string name="save">Save</string>
     <string name="ok">OK</string>
-    <string name="delete_confirm">Delete “%1$s” from this phone?</string>
-    <string name="bundled_locked">Built-in tracks can’t be renamed or deleted.</string>
     <string name="details_fmt">Style: %1$s\nBPM: %2$d\nSeed: %3$d\nModel: %4$s\n\nPrompt: %5$s</string>
 
     <string name="hf_token_label">HUGGING FACE TOKEN (OPTIONAL)</string>
     <string name="hf_token_hint">hf_…</string>
     <string name="hf_token_help">Tracks are composed by the open ACE-Step v1.5 model on free Hugging Face GPUs (ZeroGPU). Without a token you share a tiny anonymous quota that is usually not enough for even one track. A free Hugging Face account token gives you your own daily quota (a few tracks a day); a PRO account gives much more. A read-only token is enough. The token is stored only on this phone and sent only to Hugging Face.</string>
     <string name="hf_token_link">Create a free token at huggingface.co ›</string>
-    <string name="about_text">TranceAmp 1.0 · Playback works offline. Built-in tracks were generated with ACE-Step v1.5 (MIT). Fonts: VT323 and DSEG7 (SIL Open Font License).</string>
+    <string name="about_text">TranceAmp 1.1 · Playback works offline. All tracks, including the built-in ones, are AI-generated with the open ACE-Step v1.5 model (MIT); GENERATE runs it on Hugging Face servers. Privacy policy: vashats.github.io/tranceamp · Fonts: VT323 and DSEG7 (SIL Open Font License).</string>
     <string name="notif_permission">Allow notifications to see playback controls</string>
+    <string name="drag_handle">Drag to reorder</string>
+    <string name="remove_from_list">Remove from playlist</string>
+    <string name="remove_builtin_confirm">Remove “%1$s” from the playlist? The built-in file stays in the app; you can bring it back with Settings › Restore built-in tracks.</string>
+    <string name="delete_file">Delete file from phone</string>
+    <string name="delete_file_confirm">Permanently delete “%1$s”? The generated audio file is erased from this phone and can’t be restored.</string>
+    <string name="remove">Remove</string>
+    <string name="restore_builtin">Restore built-in tracks</string>
+    <string name="restore_info">%1$d built-in track(s) removed from the playlist.</string>
+    <string name="restore_info_none">All built-in tracks are in the playlist.</string>
+    <string name="restored_n">Restored %1$d built-in track(s) to the end of the playlist.</string>
+    <string name="report_track">Report track</string>
+    <string name="report_title">Report this AI-generated track</string>
+    <string name="report_message">Tracks are made by an AI model and can occasionally contain something offensive or unwanted (for example vocals or sounds that shouldn’t be there). Send a report to the developer by email or as a GitHub issue. You can also remove the track from your playlist.</string>
+    <string name="report_email">Email</string>
+    <string name="report_github">GitHub issue</string>
+    <string name="report_subject">TranceAmp: report AI-generated track “%1$s”</string>
+    <string name="report_body">Track: %1$s\nId: %2$s\nBuilt-in: %3$s\nStyle: %4$s\nSeed: %5$d\nModel: %6$s\nPrompt: %7$s\n\nWhat is wrong with this track (and around which time)?\n</string>
+    <string name="no_app">No app available to handle this.</string>
 </resources>

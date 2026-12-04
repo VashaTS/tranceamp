@@ -41,6 +41,27 @@
         android:textColor="#7FC8FF"
         android:textSize="14sp"
         android:textStyle="bold" />
+    <TextView style="@style/PanelLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="@string/playlist_label" />
+    <Button
+        android:id="@+id/btnRestore"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_chrome_button"
+        android:fontFamily="sans-serif-condensed"
+        android:stateListAnimator="@null"
+        android:text="@string/restore_builtin"
+        android:textAllCaps="false"
+        android:textColor="@color/chrome_text"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+    <TextView
+        android:id="@+id/restoreInfo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="#C8CEF0"
+        android:textSize="12sp" />
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

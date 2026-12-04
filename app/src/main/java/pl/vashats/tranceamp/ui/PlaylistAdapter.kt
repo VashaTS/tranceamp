@@ -1,7 +1,9 @@
 package pl.vashats.tranceamp.ui
 
 import android.graphics.Color
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
@@ -15,10 +17,24 @@ class PlaylistAdapter(
     private val onClick: (Track) -> Unit,
     private val onLongClick: (Track) -> Unit,
     private val styleLabel: (String) -> String,
+    private val onStartDrag: (RecyclerView.ViewHolder) -> Unit = {},
 ) : RecyclerView.Adapter<PlaylistAdapter.VH>() {
 
-    var items: List<Track> = emptyList()
-        set(v) { field = v; notifyDataSetChanged() }
+    private var data: List<Track> = emptyList()
+    var items: List<Track>
+        get() = data
+        set(v) { if (v != data) { data = v; notifyDataSetChanged() } }
+
+    /** Live move while dragging (the list is persisted when the drag ends). */
+    fun moveLive(from: Int, to: Int) {
+        if (from !in items.indices || to !in items.indices) return
+        val l = items.toMutableList(); l.add(to, l.removeAt(from))
+        data = l
+        notifyItemMoved(from, to)
+    }
+
+    /** Refreshes the row numbers after a drag. */
+    fun renumber() = notifyItemRangeChanged(0, data.size)
     var currentId: String? = null
         set(v) { if (v != field) { field = v; notifyDataSetChanged() } }
 
@@ -27,6 +43,7 @@ class PlaylistAdapter(
         val title: TextView = v.findViewById(R.id.title)
         val sub: TextView = v.findViewById(R.id.sub)
         val dur: TextView = v.findViewById(R.id.dur)
+        val handle: TextView = v.findViewById(R.id.handle)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
@@ -34,6 +51,7 @@ class PlaylistAdapter(
 
     override fun getItemCount() = items.size
 
+    @SuppressLint("ClickableViewAccessibility")
     override fun onBindViewHolder(h: VH, position: Int) {
         val t = items[position]
         val ctx = h.itemView.context
@@ -48,6 +66,10 @@ class PlaylistAdapter(
         if (current) h.itemView.setBackgroundResource(R.drawable.bg_row_current) else h.itemView.background = null
         h.itemView.setOnClickListener { onClick(t) }
         h.itemView.setOnLongClickListener { onLongClick(t); true }
+        h.handle.setOnTouchListener { _, e ->
+            if (e.actionMasked == MotionEvent.ACTION_DOWN) onStartDrag(h)
+            false
+        }
     }
 
     companion object {

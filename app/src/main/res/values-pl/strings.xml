@@ -62,13 +62,29 @@
     <string name="cancel">Anuluj</string>
     <string name="save">Zapisz</string>
     <string name="ok">OK</string>
-    <string name="delete_confirm">Usunąć „%1$s” z telefonu?</string>
-    <string name="bundled_locked">Wbudowanych utworów nie można zmieniać ani usuwać.</string>
     <string name="details_fmt">Styl: %1$s\nBPM: %2$d\nSeed: %3$d\nModel: %4$s\n\nPrompt: %5$s</string>
 
     <string name="hf_token_label">TOKEN HUGGING FACE (OPCJONALNIE)</string>
     <string name="hf_token_help">Utwory komponuje otwarty model ACE-Step v1.5 na darmowych GPU Hugging Face (ZeroGPU). Bez tokena dzielisz malutki anonimowy limit, który zwykle nie wystarcza nawet na jeden utwór. Token z darmowego konta Hugging Face daje własny dzienny limit (kilka utworów dziennie), a konto PRO dużo więcej. Wystarczy token tylko do odczytu. Token jest zapisany tylko w telefonie i wysyłany tylko do Hugging Face.</string>
     <string name="hf_token_link">Utwórz darmowy token na huggingface.co ›</string>
-    <string name="about_text">TranceAmp 1.0 · Odtwarzanie działa offline. Wbudowane utwory wygenerowano modelem ACE-Step v1.5 (MIT). Czcionki: VT323 i DSEG7 (SIL Open Font License).</string>
+    <string name="about_text">TranceAmp 1.1 · Odtwarzanie działa offline. Wszystkie utwory, także wbudowane, są generowane przez AI otwartym modelem ACE-Step v1.5 (MIT); GENERUJ uruchamia go na serwerach Hugging Face. Polityka prywatności: vashats.github.io/tranceamp · Czcionki: VT323 i DSEG7 (SIL Open Font License).</string>
     <string name="notif_permission">Zezwól na powiadomienia, aby widzieć sterowanie odtwarzaniem</string>
+    <string name="drag_handle">Przeciągnij, aby zmienić kolejność</string>
+    <string name="remove_from_list">Usuń z listy</string>
+    <string name="remove_builtin_confirm">Usunąć „%1$s” z listy? Wbudowany plik zostaje w aplikacji; przywrócisz go w Ustawienia › Przywróć wbudowane.</string>
+    <string name="delete_file">Usuń plik z telefonu</string>
+    <string name="delete_file_confirm">Trwale usunąć „%1$s”? Wygenerowany plik audio zostanie skasowany z telefonu i nie da się go przywrócić.</string>
+    <string name="remove">Usuń</string>
+    <string name="restore_builtin">Przywróć wbudowane</string>
+    <string name="restore_info">Usunięte z listy wbudowane utwory: %1$d.</string>
+    <string name="restore_info_none">Wszystkie wbudowane utwory są na liście.</string>
+    <string name="restored_n">Przywrócono wbudowane utwory (%1$d) na koniec listy.</string>
+    <string name="report_track">Zgłoś utwór</string>
+    <string name="report_title">Zgłoś utwór wygenerowany przez AI</string>
+    <string name="report_message">Utwory tworzy model AI i czasem mogą zawierać coś obraźliwego lub niechcianego (np. wokal albo dźwięki, których nie powinno być). Wyślij zgłoszenie do twórcy e-mailem lub jako zgłoszenie na GitHubie. Możesz też usunąć utwór z listy.</string>
+    <string name="report_email">E-mail</string>
+    <string name="report_github">GitHub</string>
+    <string name="report_subject">TranceAmp: zgłoszenie utworu AI „%1$s”</string>
+    <string name="report_body">Utwór: %1$s\nId: %2$s\nWbudowany: %3$s\nStyl: %4$s\nSeed: %5$d\nModel: %6$s\nPrompt: %7$s\n\nCo jest nie tak z tym utworem (i w którym momencie)?\n</string>
+    <string name="no_app">Brak aplikacji, która to obsłuży.</string>
 </resources>

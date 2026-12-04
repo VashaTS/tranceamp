@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TranceAmp: privacy policy / polityka prywatności</title>
+<style>
+  body { background:#0a0e30; color:#e6ecff; font:17px/1.55 ui-monospace,Menlo,Consolas,monospace; margin:0; padding:24px; }
+  main { max-width:780px; margin:0 auto; border:2px solid #8a96d8; border-radius:6px; padding:8px 24px 24px; background:#11163d; }
+  h1 { background:linear-gradient(#3a62d8,#16308c); color:#fff; margin:0 -24px 16px; padding:8px 24px; font-size:20px; letter-spacing:2px; }
+  h2 { color:#3cff5a; border-bottom:1px solid #4b5590; padding-bottom:4px; }
+  a { color:#7fb2ff; } code { color:#b8ffbf; } p.small { color:#8a96c8; font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+<h1>TRANCEAMP · PRIVACY</h1>
+<p><a href="#pl">Polski ↓</a></p>
+
+<section id="en" lang="en">
+<h2>Privacy policy: TranceAmp (English)</h2>
+<p><b>Last updated: 4 December 2026.</b></p>
+<p>TranceAmp (package <code>pl.vashats.tranceamp</code>) is a music player for AI-generated instrumental trance, made by VashaTS (Szymon Marciniak, Poland).</p>
+<ul>
+<li><b>The developer collects no data.</b> TranceAmp has no account, no server of its own, no ads, no analytics, no crash reporting and no tracking. The developer does not receive, store, share or sell any personal data.</li>
+<li><b>Built-in tracks</b> are stored in the app and play offline without any network access.</li>
+<li><b>GENERATE (optional).</b> When you tap GENERATE, the app sends a generation request directly over HTTPS to a public Hugging Face Space that runs the open-source ACE-Step v1.5 model (<code>ace-music-ace-step-v1-5.hf.space</code>, or the fallback <code>victor-ace-step-jam.hf.space</code>). The request contains a music prompt built into the app from the style you picked (you do not type it), the length, BPM, key and a random seed. Like any web server, Hugging Face also sees your IP address. The finished audio file is downloaded and saved on your phone. Hugging Face processes the request under its own privacy policy: <a href="https://huggingface.co/privacy">huggingface.co/privacy</a>.</li>
+<li><b>Hugging Face token (optional).</b> If you paste a Hugging Face access token in Settings, it is stored only in the app's private storage on your phone, is excluded from Android backups, and is sent only to the Hugging Face Space above (to use your own free quota). You can delete it in Settings at any time.</li>
+<li><b>Data on your device:</b> your settings, your playlist (order, names, removed built-in tracks) and the generated audio files. They stay in the app's private storage and are removed when you uninstall the app. Android's own backup may include the playlist and generated tracks, but never the token.</li>
+<li><b>Report track:</b> if you choose "Report track", the app opens your email app or browser with a pre-filled report (track name, style, seed, model, prompt, app and Android version). Nothing is sent unless you send it yourself.</li>
+<li><b>Permissions:</b> internet and network state (only for GENERATE), notifications and foreground service for media playback (the playback notification and music with the screen off), wake lock (uninterrupted playback). No location, contacts, microphone, camera or storage permissions.</li>
+<li><b>Children:</b> the app is not directed at children and does not knowingly collect data from anyone.</li>
+</ul>
+<p>Contact: <a href="mailto:sajmon313@gmail.com">sajmon313@gmail.com</a> or <a href="https://github.com/VashaTS/tranceamp/issues">github.com/VashaTS/tranceamp/issues</a>. If this policy changes, the new version will be published at this address.</p>
+</section>
+
+<section id="pl" lang="pl">
+<h2>Polityka prywatności: TranceAmp (po polsku)</h2>
+<p><b>Ostatnia aktualizacja: 4 grudnia 2026.</b></p>
+<p>TranceAmp (pakiet <code>pl.vashats.tranceamp</code>) to odtwarzacz instrumentalnej muzyki trance generowanej przez AI, autorstwa VashaTS (Szymon Marciniak, Polska).</p>
+<ul>
+<li><b>Twórca nie zbiera żadnych danych.</b> TranceAmp nie ma kont, własnego serwera, reklam, analityki, raportowania awarii ani śledzenia. Twórca nie otrzymuje, nie przechowuje, nie udostępnia i nie sprzedaje żadnych danych osobowych.</li>
+<li><b>Wbudowane utwory</b> są zapisane w aplikacji i grają offline, bez dostępu do sieci.</li>
+<li><b>GENERUJ (opcjonalnie).</b> Po naciśnięciu GENERUJ aplikacja wysyła przez HTTPS zapytanie bezpośrednio do publicznego Space'a Hugging Face z otwartym modelem ACE-Step v1.5 (<code>ace-music-ace-step-v1-5.hf.space</code> lub zapasowo <code>victor-ace-step-jam.hf.space</code>). Zapytanie zawiera prompt muzyczny zbudowany przez aplikację z wybranego stylu (nie wpisujesz go), długość, BPM, tonację i losowy seed. Jak każdy serwer WWW, Hugging Face widzi też Twój adres IP. Gotowy plik audio jest pobierany i zapisywany w telefonie. Hugging Face przetwarza zapytanie zgodnie z własną polityką prywatności: <a href="https://huggingface.co/privacy">huggingface.co/privacy</a>.</li>
+<li><b>Token Hugging Face (opcjonalnie).</b> Jeśli wkleisz token w Ustawieniach, jest on przechowywany wyłącznie w prywatnej pamięci aplikacji w telefonie, jest wyłączony z kopii zapasowych Androida i wysyłany tylko do powyższego Space'a Hugging Face (aby korzystać z Twojego darmowego limitu). Możesz go w każdej chwili usunąć w Ustawieniach.</li>
+<li><b>Dane w telefonie:</b> ustawienia, lista utworów (kolejność, nazwy, usunięte wbudowane utwory) i wygenerowane pliki audio. Zostają w prywatnej pamięci aplikacji i są usuwane przy odinstalowaniu. Kopia zapasowa Androida może obejmować listę i wygenerowane utwory, ale nigdy token.</li>
+<li><b>Zgłoś utwór:</b> jeśli wybierzesz „Zgłoś utwór”, aplikacja otworzy aplikację pocztową lub przeglądarkę z wypełnionym zgłoszeniem (nazwa utworu, styl, seed, model, prompt, wersja aplikacji i Androida). Nic nie zostanie wysłane, dopóki sam tego nie wyślesz.</li>
+<li><b>Uprawnienia:</b> internet i stan sieci (tylko do GENERUJ), powiadomienia i usługa pierwszoplanowa do odtwarzania (powiadomienie odtwarzacza i muzyka przy wyłączonym ekranie), blokada uśpienia (nieprzerwane odtwarzanie). Brak uprawnień do lokalizacji, kontaktów, mikrofonu, aparatu i pamięci.</li>
+<li><b>Dzieci:</b> aplikacja nie jest skierowana do dzieci i świadomie nie zbiera danych od nikogo.</li>
+</ul>
+<p>Kontakt: <a href="mailto:sajmon313@gmail.com">sajmon313@gmail.com</a> lub <a href="https://github.com/VashaTS/tranceamp/issues">github.com/VashaTS/tranceamp/issues</a>. Jeśli polityka się zmieni, nowa wersja zostanie opublikowana pod tym adresem.</p>
+</section>
+<p class="small">TranceAmp · © 2026 Szymon Marciniak (VashaTS)</p>
+</main>
+</body>
+</html>

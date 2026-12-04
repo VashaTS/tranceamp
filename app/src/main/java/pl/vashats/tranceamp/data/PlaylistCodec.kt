@@ -8,13 +8,15 @@ import org.json.JSONObject
  * Pure Kotlin + org.json so it can be unit tested on the JVM.
  */
 object PlaylistCodec {
-    const val VERSION = 1
+    const val VERSION = 2 // v2 adds hiddenBundled; v1 files decode with an empty set
 
     data class State(
         val generated: List<Track>,
         /** Track ids in display order. Ids missing here are appended at the end. */
         val order: List<String>,
         val lastTrackId: String? = null,
+        /** Built-in track ids the user removed from the list (files stay in the APK). */
+        val hiddenBundled: Set<String> = emptySet(),
     )
 
     fun encode(state: State): String {
@@ -25,6 +27,7 @@ object PlaylistCodec {
         val arr = JSONArray()
         for (t in state.generated) arr.put(trackToJson(t))
         root.put("tracks", arr)
+        root.put("hiddenBundled", JSONArray(state.hiddenBundled.sorted()))
         return root.toString(2)
     }
 
@@ -48,7 +51,11 @@ object PlaylistCodec {
                 if (id.isNotEmpty() && id !in order) order.add(id)
             }
             val last = if (root.isNull("lastTrackId")) null else root.optString("lastTrackId", "").ifEmpty { null }
-            State(tracks, order, last)
+            val hidden = LinkedHashSet<String>()
+            root.optJSONArray("hiddenBundled")?.let { h ->
+                for (i in 0 until h.length()) h.optString(i, "").takeIf { it.isNotEmpty() }?.let { hidden.add(it) }
+            }
+            State(tracks, order, last, hidden)
         } catch (e: Exception) {
             State(emptyList(), emptyList())
         }
@@ -95,7 +102,7 @@ object PlaylistCodec {
     /** Bundled first (in their own order), then generated, then re-sorted by the saved order. */
     fun merge(bundled: List<Track>, state: State): List<Track> {
         val all = LinkedHashMap<String, Track>()
-        for (t in bundled) all[t.id] = t
+        for (t in bundled) if (t.id !in state.hiddenBundled) all[t.id] = t
         for (t in state.generated) if (t.id !in all) all[t.id] = t
         val result = mutableListOf<Track>()
         for (id in state.order) all.remove(id)?.let { result.add(it) }

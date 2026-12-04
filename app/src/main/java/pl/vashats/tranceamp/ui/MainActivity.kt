@@ -10,6 +10,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.widget.Toast
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
@@ -29,6 +30,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
+import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.common.util.concurrent.ListenableFuture
@@ -44,6 +46,11 @@ import pl.vashats.tranceamp.playback.MediaItems
 import pl.vashats.tranceamp.playback.PlaybackService
 
 class MainActivity : ComponentActivity() {
+    companion object {
+        const val REPORT_EMAIL = "sajmon313@gmail.com"
+        const val REPORT_ISSUE_URL = "https://github.com/VashaTS/tranceamp/issues/new"
+    }
+
     private val app get() = application as TranceApp
     private var controllerFuture: ListenableFuture<MediaController>? = null
     private var controller: MediaController? = null
@@ -109,9 +116,34 @@ class MainActivity : ComponentActivity() {
         ticker.text = getString(R.string.empty_ticker)
         genStatus.setTextSizeSp(18f)
 
-        adapter = PlaylistAdapter(::playTrack, ::trackOptions, ::styleLabel)
+        lateinit var touchHelper: ItemTouchHelper
+        adapter = PlaylistAdapter(::playTrack, ::trackOptions, ::styleLabel) { touchHelper.startDrag(it) }
         playlistView.layoutManager = LinearLayoutManager(this)
         playlistView.adapter = adapter
+        touchHelper = ItemTouchHelper(object : ItemTouchHelper.SimpleCallback(ItemTouchHelper.UP or ItemTouchHelper.DOWN, 0) {
+            private var moved = false
+            override fun isLongPressDragEnabled() = false // drag starts from the ≡ handle; long-press opens options
+            override fun onMove(rv: RecyclerView, vh: RecyclerView.ViewHolder, target: RecyclerView.ViewHolder): Boolean {
+                adapter.moveLive(vh.bindingAdapterPosition, target.bindingAdapterPosition)
+                moved = true
+                return true
+            }
+            override fun onSwiped(vh: RecyclerView.ViewHolder, direction: Int) {}
+            override fun onSelectedChanged(vh: RecyclerView.ViewHolder?, actionState: Int) {
+                super.onSelectedChanged(vh, actionState)
+                vh?.itemView?.alpha = if (actionState == ItemTouchHelper.ACTION_STATE_DRAG) 0.75f else 1f
+            }
+            override fun clearView(rv: RecyclerView, vh: RecyclerView.ViewHolder) {
+                super.clearView(rv, vh)
+                vh.itemView.alpha = 1f
+                if (moved) {
+                    moved = false
+                    app.library.reorder(adapter.items.map { it.id }) // persists; flow -> syncPlaylist moves player items
+                    adapter.renumber()
+                }
+            }
+        })
+        touchHelper.attachToRecyclerView(playlistView)
 
         spectrum.mode = app.prefs.visualizerMode
         updateModeText()
@@ -280,6 +312,7 @@ class MainActivity : ComponentActivity() {
             else -> R.string.state_stopped
         })
         btnPlay.setImageResource(if (c?.isPlaying == true) R.drawable.ic_pause else R.drawable.ic_play)
+        spectrum.kick() // starts the vsync loop; it stops by itself once paused and decayed
         updateToggles()
         tick()
     }
@@ -307,32 +340,68 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun trackOptions(t: Track) {
+        val labels = ArrayList<String>()
+        val actions = ArrayList<() -> Unit>()
+        fun add(label: Int, a: () -> Unit) { labels.add(getString(label)); actions.add(a) }
         if (t.bundled) {
+            add(R.string.remove_from_list) { confirmRemove(t) }
+        } else {
+            add(R.string.rename) { renameDialog(t) }
+            add(R.string.delete_file) { confirmRemove(t) }
+        }
+        add(R.string.report_track) { reportTrack(t) }
+        add(R.string.details) {
             AlertDialog.Builder(this)
                 .setTitle(t.title)
-                .setMessage(getString(R.string.details_fmt, styleLabel(t.style), t.bpm, t.seed, t.model, t.prompt) + "\n\n" + getString(R.string.bundled_locked))
+                .setMessage(getString(R.string.details_fmt, styleLabel(t.style), t.bpm, t.seed, t.model, t.prompt))
                 .setPositiveButton(R.string.ok, null)
                 .show()
-            return
         }
-        val opts = arrayOf(getString(R.string.rename), getString(R.string.delete), getString(R.string.details))
         AlertDialog.Builder(this)
             .setTitle(t.title)
-            .setItems(opts) { _, which ->
-                when (which) {
-                    0 -> renameDialog(t)
-                    1 -> AlertDialog.Builder(this)
-                        .setMessage(getString(R.string.delete_confirm, t.title))
-                        .setPositiveButton(R.string.delete) { _, _ -> app.library.delete(t.id) }
-                        .setNegativeButton(R.string.cancel, null)
-                        .show()
-                    2 -> AlertDialog.Builder(this)
-                        .setTitle(t.title)
-                        .setMessage(getString(R.string.details_fmt, styleLabel(t.style), t.bpm, t.seed, t.model, t.prompt))
-                        .setPositiveButton(R.string.ok, null)
-                        .show()
-                }
+            .setItems(labels.toTypedArray()) { _, which -> actions[which]() }
+            .show()
+    }
+
+    /** Built-in: hide from the list (restorable). Generated: delete the audio file for good. */
+    private fun confirmRemove(t: Track) {
+        AlertDialog.Builder(this)
+            .setMessage(getString(if (t.bundled) R.string.remove_builtin_confirm else R.string.delete_file_confirm, t.title))
+            .setPositiveButton(if (t.bundled) R.string.remove else R.string.delete) { _, _ ->
+                if (t.bundled) app.library.removeBundled(t.id) else app.library.delete(t.id)
             }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    /** Google Play AI-generated content policy: in-app way to report offensive output. */
+    private fun reportTrack(t: Track) {
+        val subject = getString(R.string.report_subject, t.title)
+        val body = getString(R.string.report_body, t.title, t.id, t.bundled.toString(), t.style, t.seed, t.model, t.prompt) +
+            "\nTranceAmp ${pl.vashats.tranceamp.BuildConfig.VERSION_NAME} (${pl.vashats.tranceamp.BuildConfig.VERSION_CODE}), Android ${Build.VERSION.RELEASE}"
+        fun launch(i: Intent) {
+            try { startActivity(i) } catch (_: android.content.ActivityNotFoundException) {
+                Toast.makeText(this, R.string.no_app, Toast.LENGTH_SHORT).show()
+            }
+        }
+        AlertDialog.Builder(this)
+            .setTitle(R.string.report_title)
+            .setMessage(R.string.report_message)
+            .setPositiveButton(R.string.report_email) { _, _ ->
+                launch(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")).apply {
+                    putExtra(Intent.EXTRA_EMAIL, arrayOf(REPORT_EMAIL))
+                    putExtra(Intent.EXTRA_SUBJECT, subject)
+                    putExtra(Intent.EXTRA_TEXT, body)
+                })
+            }
+            .setNeutralButton(R.string.report_github) { _, _ ->
+                launch(Intent(Intent.ACTION_VIEW, Uri.parse(REPORT_ISSUE_URL).buildUpon()
+                    .appendQueryParameter("title", subject)
+                    .appendQueryParameter("body", body)
+                    .appendQueryParameter("labels", "track-report")
+                    .build()))
+            }
+            .setNegativeButton(if (t.bundled) R.string.remove_from_list else R.string.delete_file) { _, _ -> confirmRemove(t) }
             .show()
     }
 
@@ -442,6 +511,20 @@ class MainActivity : ComponentActivity() {
         input.setText(app.prefs.hfToken ?: "")
         v.findViewById<TextView>(R.id.tokenLink).setOnClickListener {
             runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://huggingface.co/settings/tokens"))) }
+        }
+        val restoreInfo = v.findViewById<TextView>(R.id.restoreInfo)
+        val restoreBtn = v.findViewById<Button>(R.id.btnRestore)
+        fun refreshRestore() {
+            val n = app.library.hiddenBundledCount
+            restoreInfo.text = if (n > 0) getString(R.string.restore_info, n) else getString(R.string.restore_info_none)
+            restoreBtn.isEnabled = n > 0
+            restoreBtn.alpha = if (n > 0) 1f else 0.5f
+        }
+        refreshRestore()
+        restoreBtn.setOnClickListener {
+            val n = app.library.restoreBundled()
+            Toast.makeText(this, getString(R.string.restored_n, n), Toast.LENGTH_SHORT).show()
+            refreshRestore()
         }
         AlertDialog.Builder(this)
             .setTitle(R.string.settings)
