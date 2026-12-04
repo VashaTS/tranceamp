@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- outer black edge -->
+    <item><shape><corners android:radius="5dp" /><solid android:color="#000000" /></shape></item>
+    <!-- light bevel (top/left) -->
+    <item android:left="1dp" android:top="1dp" android:right="1dp" android:bottom="1dp">
+        <shape><corners android:radius="4dp" /><solid android:color="#6C7298" /></shape></item>
+    <!-- dark bevel (bottom/right) -->
+    <item android:left="2dp" android:top="2dp" android:right="1dp" android:bottom="1dp">
+        <shape><corners android:radius="4dp" /><solid android:color="#151622" /></shape></item>
+    <!-- brushed metal face -->
+    <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="2dp">
+        <shape><corners android:radius="3dp" /><gradient android:angle="270" android:startColor="#3C405A" android:centerColor="#2B2E43" android:endColor="#222436" /></shape></item>
+</layer-list>

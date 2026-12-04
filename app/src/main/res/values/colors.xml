@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lcd_green">#3CFF5A</color>
+    <color name="lcd_dim">#1E7A2C</color>
+    <color name="lcd_bg">#050A06</color>
+    <color name="lcd_amber">#FFC233</color>
+    <color name="metal_dark">#14151F</color>
+    <color name="metal_mid">#2A2C3E</color>
+    <color name="metal_light">#4A4E6A</color>
+    <color name="chrome_text">#1A1C26</color>
+    <color name="title_blue">#2A4FB8</color>
+    <color name="sel_blue">#0A2A8A</color>
+    <color name="white_soft">#E8ECFF</color>
+    <color name="ic_launcher_bg">#0B0D1A</color>
+</resources>

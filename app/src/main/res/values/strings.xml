@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TranceAmp</string>
+    <string name="title_bar">TRANCEAMP</string>
+    <string name="settings">Settings</string>
+    <string name="visualizer">Spectrum analyzer, tap to switch mode</string>
+    <string name="prev">Previous</string>
+    <string name="play">Play or pause</string>
+    <string name="stop">Stop</string>
+    <string name="next">Next</string>
+    <string name="shuffle">Shuffle</string>
+    <string name="repeat">Repeat all</string>
+    <string name="prev_style">Previous style</string>
+    <string name="next_style">Next style</string>
+    <string name="shorter">Shorter</string>
+    <string name="longer">Longer</string>
+    <string name="generate">GENERATE</string>
+    <string name="generator_label">AI TRANCE GENERATOR</string>
+    <string name="playlist_label">PLAYLIST EDITOR</string>
+    <string name="state_playing">▶ PLAY</string>
+    <string name="state_paused">❚❚ PAUSE</string>
+    <string name="state_stopped">■ STOP</string>
+    <string name="state_buffering">… LOAD</string>
+    <string name="mode_bars">VIS:BARS</string>
+    <string name="mode_scope">VIS:SCOPE</string>
+    <string name="style_fmt">STYLE: %1$s</string>
+    <string name="len_fmt">LENGTH: %1$s</string>
+    <string name="style_UPLIFTING">UPLIFTING</string>
+    <string name="style_PROGRESSIVE">PROGRESSIVE</string>
+    <string name="style_PSY">PSYTRANCE</string>
+    <string name="style_TECH">TECH TRANCE</string>
+    <string name="style_MELODIC">MELODIC</string>
+    <string name="playlist_total">%1$d TRACKS · %2$s</string>
+    <string name="info_bundled">%1$d BPM · %2$s · BUNDLED</string>
+    <string name="info_generated">%1$d BPM · %2$s · AI GENERATED</string>
+    <string name="sub_bundled">%1$s · built-in</string>
+    <string name="sub_generated">%1$s · generated %2$s</string>
+    <string name="empty_ticker">TRANCEAMP · AI TRANCE PLAYER</string>
+
+    <string name="gen_connecting">CONNECTING TO ACE-STEP…</string>
+    <string name="gen_queued">IN QUEUE %1$d/%2$d · ETA %3$s</string>
+    <string name="gen_queued_noeta">IN QUEUE %1$d/%2$d</string>
+    <string name="gen_running">COMPOSING… %1$s</string>
+    <string name="gen_downloading">DOWNLOADING… %1$d%%</string>
+    <string name="gen_encoding">ENCODING…</string>
+    <string name="gen_done">NEW TRACK: %1$s</string>
+    <string name="gen_cancel">[CANCEL]</string>
+    <string name="gen_play">[PLAY]</string>
+    <string name="gen_close">[OK]</string>
+    <string name="gen_token">[TOKEN]</string>
+    <string name="err_offline">OFFLINE · CONNECT TO THE INTERNET TO GENERATE</string>
+    <string name="err_quota">FREE GPU QUOTA USED UP%1$s · ADD A FREE HUGGING FACE TOKEN IN SETTINGS</string>
+    <string name="err_quota_token">GPU QUOTA USED UP FOR THIS HUGGING FACE ACCOUNT%1$s</string>
+    <string name="err_retry_in">, TRY AGAIN IN %1$s</string>
+    <string name="err_busy">SERVER BUSY OR WAKING UP · TRY AGAIN IN A MINUTE</string>
+    <string name="err_api">THE AI SERVICE CHANGED ITS API · AN APP UPDATE IS NEEDED (%1$s)</string>
+    <string name="err_server">GENERATION FAILED: %1$s</string>
+    <string name="err_cancelled">CANCELLED</string>
+
+    <string name="track_options">Track options</string>
+    <string name="rename">Rename</string>
+    <string name="delete">Delete</string>
+    <string name="details">Details</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="ok">OK</string>
+    <string name="delete_confirm">Delete “%1$s” from this phone?</string>
+    <string name="bundled_locked">Built-in tracks can’t be renamed or deleted.</string>
+    <string name="details_fmt">Style: %1$s\nBPM: %2$d\nSeed: %3$d\nModel: %4$s\n\nPrompt: %5$s</string>
+
+    <string name="hf_token_label">HUGGING FACE TOKEN (OPTIONAL)</string>
+    <string name="hf_token_hint">hf_…</string>
+    <string name="hf_token_help">Tracks are composed by the open ACE-Step v1.5 model on free Hugging Face GPUs (ZeroGPU). Without a token you share a tiny anonymous quota that is usually not enough for even one track. A free Hugging Face account token gives you your own daily quota (a few tracks a day); a PRO account gives much more. A read-only token is enough. The token is stored only on this phone and sent only to Hugging Face.</string>
+    <string name="hf_token_link">Create a free token at huggingface.co ›</string>
+    <string name="about_text">TranceAmp 1.0 · Playback works offline. Built-in tracks were generated with ACE-Step v1.5 (MIT). Fonts: VT323 and DSEG7 (SIL Open Font License).</string>
+    <string name="notif_permission">Allow notifications to see playback controls</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TranceAmp" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@drawable/bg_window</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:colorAccent">@color/lcd_green</item>
+        <item name="android:alertDialogTheme">@style/Dialog.TranceAmp</item>
+    </style>
+    <style name="Dialog.TranceAmp" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">@color/lcd_green</item>
+        <item name="android:windowBackground">@drawable/bg_dialog</item>
+        <item name="android:textColorPrimary">@color/white_soft</item>
+    </style>
+    <style name="ChromeButton">
+        <item name="android:background">@drawable/bg_chrome_button</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:padding">9dp</item>
+        <item name="android:tint">@color/chrome_text</item>
+    </style>
+    <style name="PanelLabel">
+        <item name="android:textColor">#B8C0E8</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:letterSpacing">0.18</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:shadowColor">#000000</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">1</item>
+    </style>
+</resources>

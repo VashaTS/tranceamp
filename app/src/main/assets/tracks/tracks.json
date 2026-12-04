@@ -1,0 +1,69 @@
+{
+ "tracks": [
+  {
+   "id": "bundled-crystal_horizon",
+   "title": "Crystal Horizon",
+   "file": "tracks/crystal_horizon.ogg",
+   "durationMs": 164506,
+   "bpm": 138,
+   "key": "A minor",
+   "style": "UPLIFTING",
+   "seed": 1381138,
+   "prompt": "uplifting trance, euphoric, soaring supersaw lead melody, emotional piano breakdown, big build-up with white noise riser and drop, four on the floor kick, rolling offbeat bassline, lush string pads, gated trance chords, instrumental, no vocals, club mix, high quality production",
+   "model": "ACE-Step v1.5 turbo (local, 8 steps)",
+   "createdAt": 1796420000000
+  },
+  {
+   "id": "bundled-midnight_meridian",
+   "title": "Midnight Meridian",
+   "file": "tracks/midnight_meridian.ogg",
+   "durationMs": 175006,
+   "bpm": 132,
+   "key": "D minor",
+   "style": "PROGRESSIVE",
+   "seed": 2032132,
+   "prompt": "progressive trance, hypnotic, deep rolling bassline, evolving warm analog pads, delayed filtered plucks, long builds, slow filter sweeps, four on the floor kick, atmospheric night drive, instrumental, no vocals, club mix, high quality production",
+   "model": "ACE-Step v1.5 turbo (local, 8 steps)",
+   "createdAt": 1796420000000
+  },
+  {
+   "id": "bundled-neon_cathedral",
+   "title": "Neon Cathedral",
+   "file": "tracks/neon_cathedral.ogg",
+   "durationMs": 160006,
+   "bpm": 136,
+   "key": "F minor",
+   "style": "TECH",
+   "seed": 3036136,
+   "prompt": "tech trance, hard driving kick, pounding percussion, rhythmic acid stabs, dark and rhythmic, powerful groove, metallic hi-hats, tension risers, huge reverb space, instrumental, no vocals, club mix, high quality production",
+   "model": "ACE-Step v1.5 turbo (local, 8 steps)",
+   "createdAt": 1796420000000
+  },
+  {
+   "id": "bundled-solstice_over_ibiza",
+   "title": "Solstice over Ibiza",
+   "file": "tracks/solstice_over_ibiza.ogg",
+   "durationMs": 165006,
+   "bpm": 128,
+   "key": "C minor",
+   "style": "MELODIC",
+   "seed": 4028128,
+   "prompt": "melodic trance, dreamy, warm sunset atmosphere, balearic guitar-like plucked arpeggios, airy ethereal pads, soft piano chords, gentle four on the floor beat, deep sub bass, instrumental, no vocals, high quality production",
+   "model": "ACE-Step v1.5 turbo (local, 8 steps)",
+   "createdAt": 1796420000000
+  },
+  {
+   "id": "bundled-halcyon_drive",
+   "title": "Halcyon Drive",
+   "file": "tracks/halcyon_drive.ogg",
+   "durationMs": 160006,
+   "bpm": 142,
+   "key": "E minor",
+   "style": "PSY",
+   "seed": 5042142,
+   "prompt": "psytrance, driving rolling bassline, 303 acid squelch, psychedelic twisting leads, tight punchy kick, spacey delays, hypnotic and energetic, morphing fx, instrumental, no vocals, club mix, high quality production",
+   "model": "ACE-Step v1.5 turbo (local, 8 steps)",
+   "createdAt": 1796420000000
+  }
+ ]
+}
